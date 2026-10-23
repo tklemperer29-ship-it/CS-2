@@ -14,16 +14,19 @@ import random
 
 
 
-
-
-
 def main():
-
-    board = [["X","2","3"],["4","5","6"],["7","8","X"]]
+    print("Welcome to Tic Tac Toe! Tic-tac-toe is a simple two-player game where players take turns marking spaces on a 3x3 grid with X or O, aiming to align three of their marks in a row")
+    board = [["1","2","3"],["4","5","6"],["7","8","9"]]
+    new_player_1 = []
+    new_player_2 = []
+    who_first(new_player_1, new_player_2)
     print_board(board)
-    #check_winner(board)
+    player_turn(new_player_1, new_player_2, board)
 
-def who_first():
+
+
+
+def who_first(new_player_1, new_player_2):
     player_1 = input("enter your name player 1: ")
     player_2 = input("enter your name player 2: ")
     players = []
@@ -31,10 +34,10 @@ def who_first():
     players.append(player_2)
     new_player_1 = random.choice(players) 
     players.remove(new_player_1)
-    print(new_player_1)
+    print(f"{new_player_1} you are X, you will go first.")
     new_player_2 = players[0]
-    print(new_player_2)
-who_first()
+    print(f"{new_player_2} you are O, you will go second.")
+
 
 def player_turn(new_player_1, new_player_2, board):
     turns = 0
@@ -42,24 +45,30 @@ def player_turn(new_player_1, new_player_2, board):
     while turns < 10:
         for i in range(0,10,2):
             position = input(f"On which number would you like to place your tolken {new_player_1}?: ")
-            if position in board:
-                ind = board.index(position)
-                board.remove(ind)
-                board.insert(ind, "X")
+            for item in board: 
+                if position in item:
+                    ind = item.index(position)
+                    item[ind] = "X"
+                elif position not in board:
+                    print("Please enter a space that has not been taken yet")
+                    continue 
+            check_winner(board)
         for i in range(1,10,2):
             position = input(f"On which number would you like to place your tolken {new_player_2}?: ")
-            if position in board:
-                ind = board.index(position)
-                board.remove(ind)
-                board.insert(ind, "O")
+            for item in board:
+                if position in item:
+                    ind = board.index(position)
+                    board[ind] =  "O"
+                elif position not in board:
+                    print("Please enter a space that has not been taken yet")
+                    continue
+        turns += 1
 
-
-            turns += 1
     
 
 
 def check_winner(board):
-    win=False
+    win = False
     if board[0][0] == "X" and board[0][1] == "X" and board[0][2] == "X":
         print("win")
         win = True
@@ -92,10 +101,11 @@ def check_winner(board):
         win = True
 
     return win
-def check_draw(turns, win):
-    if turns > 8 :
-        and if  win = False:
-    return("tie")
+#def check_draw(turns, win):
+    #if turns > 8 :
+    #and if  win = False:
+#   return("tie")
+
 
 
 def print_board(board):
@@ -103,20 +113,5 @@ def print_board(board):
         for col in range(0,3):
             print(board[row][col],end = " ")
         print("\n")
+
 main()
-
-
-
-
-        #def check_win():
-            #if [0][0] == "x":
-                #and [0][1] == "X"
-                #and [0][2] == "X"
-            
-            #if [1][0] == "x":
-                #and [1][1] == "X"
-                #and [1][2] == "X"
-            
-            #if [2][0] == "x":
-                #and [2][1] == "X"
-                #and [2][2] == "X"
