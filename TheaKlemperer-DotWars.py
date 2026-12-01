@@ -1,3 +1,9 @@
+'''
+Name: Thea Klemperer
+Date: 11/30/2026
+Project: Battleship Version 1
+Description: This program allows a player to play Battleship against a computer. Both place 10 ships on a 5x5 board and take turns trying to hit each other's ships. The boards are updated after strikes.
+'''
 import random
 
 computer_board = [["01","02","03","04","05"],["06","07","08","09","10"],["11","12","13","14","15"],["16","17","18","19","20"],["21","22","23","24","25"]]
